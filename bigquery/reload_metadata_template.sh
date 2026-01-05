@@ -17,5 +17,5 @@ PROJECT_ID=$(gcloud config list --format 'value(core.project)' 2>/dev/null);
 DATASET_ID=${DATASET_ID:-"opinions"}
 GCS_BUCKET="replace_with_bucket"
 
-gsutil cp topicData.csv gs://$GCS_BUCKET/temp/
+gcloud storage cp topicData.csv gs://$GCS_BUCKET/temp/
 bq load --skip_leading_rows=1 $DATASET_ID.topic gs://$GCS_BUCKET/temp/topicData.csv topicSchema.json
